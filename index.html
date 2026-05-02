@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papirus</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>📖 Papirus</h1>
+    <p>Hi, welcome back, Sarah 👋</p>
+  </div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input id="search" placeholder="Search here...">
+    </div>
+    <button class="btn-kasir" onclick="toggleKasir()">
+      <i class="fas fa-cash-register"></i> Open Cashier
+    </button>
+    <img class="avatar" src="https://i.pravatar.cc/80">
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="images/hero.jpg" alt="hero">
+  <div class="hero-overlay">
+    <div class="hero-badge">✦ Today’s Offers</div>
+    <h2>Book discounts<br>up to 20%</h2>
+    <p>Discover the perfect story for your day 📚</p>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section-head">
+  <h2>.☘︎ ݁˖ Book Collections</h2>
+</div>
+
+<div class="cats">
+
+  <button class="cat-pill active" onclick="filterCat(this,'all')">
+    <i class="fa-solid fa-book"></i>
+    All
+  </button>
+
+  <button class="cat-pill" onclick="filterCat(this,'romance')">
+    <i class="fa-solid fa-heart"></i>
+    Romance
+  </button>
+
+  <button class="cat-pill" onclick="filterCat(this,'fantasy')">
+    <i class="fa-solid fa-dragon"></i>
+    Fantasy
+  </button>
+
+  <button class="cat-pill" onclick="filterCat(this,'mystery')">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Mystery
+  </button>
+
+  <button class="cat-pill" onclick="filterCat(this,'academic')">
+    <i class="fa-solid fa-graduation-cap"></i>
+    Academic
+  </button>
+
+  <button class="cat-pill" onclick="filterCat(this,'fairytale')">
+    <i class="fa-solid fa-book-open"></i>
+    Fairy Tales
+  </button>
+
+</div>
+
+<!-- CAROUSEL -->
+<div class="carousel-wrap">
+  <button class="arrow left" onclick="scrollCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
+  <div class="carousel" id="carousel">
+
+    <div class="book-card" data-cat="fairytale" data-stock="4">
+      <img class="cover" src="images/hansel.png">
+      <h3>Hansel and Gretel</h3>
+      <p class="author">Brothers Grimm</p>
+      <span class="stock-badge stock-low">
+        <i class="fas fa-circle" style="font-size:6px"></i> Low Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$5</span>
+        <button class="btn-add" onclick="addToCart('images/hansel.png', 'Hansel and Gretel',5,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="mystery" data-stock="6">
+      <img class="cover" src="images/gone.png">
+      <h3>Gone Girl</h3>
+      <p class="author">Gillian Flynn</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$10</span>
+        <button class="btn-add" onclick="addToCart('images/gone.png','Gone Girl',10,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="romance" data-stock="3">
+      <img class="cover" src="images/better.png">
+      <h3>Better Than the Movies</h3>
+      <p class="author">Lynn Painter</p>
+      <span class="stock-badge stock-low"><i class="fas fa-circle" style="font-size:6px"></i> Low Stock</span>
+      <div class="card-bottom">
+        <span class="price">$18</span>
+        <button class="btn-add" onclick="addToCart('images/better.png','Better Than the Movies',18,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="romance" data-stock="0">
+      <img class="cover" src="images/hypo.png">
+      <h3>The Love Hypothesis</h3>
+      <p class="author">Ali Hazelwood</p>
+      <span class="stock-badge stock-empty"><i class="fas fa-circle" style="font-size:6px"></i> Out of Stock</span>
+      <div class="card-bottom">
+        <span class="price">$12</span>
+        <button class="btn-add" onclick="addToCart('images/hypo.png','The Love Hypothesis',12,this)" disabled>+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="fantasy" data-stock="10">
+      <img class="cover" src="images/harry.png">
+      <h3>Harry Potter and <br>the Sorcerer's Stone</h3>
+      <p class="author">J.K. Rowling</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$9</span>
+        <button class="btn-add" onclick="addToCart('images/harry.png','Harry Potter and the Sorcerer\'s Stone',9,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="academic" data-stock="6">
+      <img class="cover" src="images/money.png">
+      <h3>The Psychology of Money</h3>
+      <p class="author">Morgan Housel</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$9</span>
+        <button class="btn-add" onclick="addToCart('images/money.png','The Psychology of Money',9,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="mystery" data-stock="5">
+      <img class="cover" src="images/silent.png">
+      <h3>The Silent Patient</h3>
+      <p class="author">Alex Michaelides</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$10</span>
+        <button class="btn-add" onclick="addToCart('images/silent.png','The Silent Patient',10,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="romance" data-stock="5">
+      <img class="cover" src="images/red.png">
+      <h3>Red, White & Royal Blue</h3>
+      <p class="author">Casey McQuiston</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$10</span>
+        <button class="btn-add" onclick="addToCart('images/red.png','Red, White & Royal Blue',10,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="academic" data-stock="5">
+      <img class="cover" src="images/think.png">
+      <h3>Thinking, Fast and Slow</h3>
+      <p class="author">Daniel Kahneman</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$12</span>
+        <button class="btn-add" onclick="addToCart('images/think.png','Thinking, Fast and Slow',12,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="fairytale" data-stock="5">
+  <img class="cover" src="images/little.png">
+  <h3>Little Red Riding Hood</h3>
+  <p class="author">Charles Perrault</p>
+  <span class="stock-badge stock-ok">
+    <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+  </span>
+  <div class="card-bottom">
+    <span class="price">$6</span>
+    <button class="btn-add" onclick="addToCart('images/little.png','Little Red Riding Hood',6,this)">+</button>
+  </div>
+</div>
+
+    <div class="book-card" data-cat="romance" data-stock="8">
+      <img class="cover" src="images/boys.png">
+      <h3>To All the Boys <br> I've Loved Before</h3>
+      <p class="author">Jenny Han</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$6</span>
+        <button class="btn-add" onclick="addToCart('images/boys.png','To All the Boys Ive Loved Before',6,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="fantasy" data-stock="6">
+      <img class="cover" src="images/hobbit.png">
+      <h3>The Hobbit</h3>
+      <p class="author">J.R.R. Tolkien</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$8</span>
+        <button class="btn-add" onclick="addToCart('images/hobbit.png','The Hobbit',8,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="academic" data-stock="10">
+      <img class="cover" src="images/atomic.png">
+      <h3>Atomic Habits</h3>
+      <p class="author">James Clear</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$10</span>
+        <button class="btn-add" onclick="addToCart('images/atomic.png','Atomic Habits',10,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="romance" data-stock="3">
+      <img class="cover" src="images/love.png">
+      <h3>Twisted Love</h3>
+      <p class="author">Ana Huang</p>
+      <span class="stock-badge stock-low">
+        <i class="fas fa-circle" style="font-size:6px"></i> Low Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$11</span>
+        <button class="btn-add" onclick="addToCart('images/love.png','Twisted Love',11,this)">+</button>
+      </div>
+    </div>
+
+    <div class="book-card" data-cat="fairytale" data-stock="6">
+      <img class="cover" src="images/snow.png">
+      <h3>Snow White</h3>
+      <p class="author">Brothers Grimm</p>
+      <span class="stock-badge stock-ok">
+        <i class="fas fa-circle" style="font-size:6px"></i> In Stock
+      </span>
+      <div class="card-bottom">
+        <span class="price">$7</span>
+        <button class="btn-add" onclick="addToCart('images/snow.png','Snow White',7,this)">+</button>
+      </div>
+    </div>
+
+  </div>
+  <button class="arrow right" onclick="scrollCarousel(1)"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="promo-chip">
+    <span>New</span> International Fiction Collection is now available!
+  </div>
+  <div class="footer-cta">
+    <div>
+      <h2>Discover New Worlds<br>In Every Page 📖</h2>
+<p>Thousands of stories are waiting for you at Papirus</p>
+</div>
+<button>Explore Catalog →</button>
+</div>
+
+<div class="footer-grid">
+  <div class="footer-brand">
+    <h3>Papirus</h3>
+    <p>An aesthetic bookstore with the best collection for every reader. Find your favorites.</p>
+    <div class="social-icons" style="margin-top:16px;">
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-facebook"></i>
+    </div>
+  </div>
+
+  <div class="footer-col">
+    <h4>Help</h4>
+    <a href="#">Contact</a>
+    <a href="#">FAQ</a>
+    <a href="#">Support</a>
+  </div>
+
+  <div class="footer-col">
+    <h4>Legal</h4>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Cookies</a>
+  </div>
+</div>
+
+<div class="footer-copy">© 2025 Papirus | soscomid</div>
+</footer>
+
+<!-- KASIR OVERLAY -->
+<div class="kasir-overlay" id="overlay" onclick="toggleKasir()"></div>
+
+<!-- KASIR PANEL -->
+<aside class="kasir-panel" id="kasirPanel">
+  <h2>Mini Cashier</h2>
+<button class="close-btn" onclick="toggleKasir()">
+  <i class="fas fa-times"></i>
+</button>
+
+<div id="cart-list">
+  <div class="cart-empty">
+    <i class="fas fa-shopping-basket"></i>
+    Your cart is empty
+  </div>
+</div>
+
+<hr class="kasir-divider">
+
+<div class="kasir-total">
+  <span>Total</span>
+  <span id="total">$0</span>
+</div>
+
+<input class="kasir-input" type="number" id="diskon" placeholder="Discount (%)">
+<input class="kasir-input" type="number" id="bayar" placeholder="Amount Paid ($)">
+
+<p id="kembalian"></p>
+<button class="btn-hitung" onclick="hitung()">Calculate Change</button>
+
+<button class="btn-hitung" onclick="printStruk()" style="margin-top:8px;background:#2e2e1a;">
+  Print Receipt
+</button>
+
+<button class="btn-reset" onclick="resetCart()">Reset Cart</button>
+
+</aside>
+
+<!-- RECEIPT OVERLAY -->
+<div class="receipt-overlay" id="receiptOverlay" onclick="tutupReceipt()"></div>
+
+<!-- RECEIPT MODAL -->
+<div class="receipt-modal" id="receiptModal">
+
+  <div class="receipt-header-bar">
+    <div class="receipt-logo">
+      <span class="receipt-logo-icon">📖</span>
+      <div>
+        <h2>Papirus <span>✦</span></h2>
+        <p>BOOKSTORE &amp; STATIONERY</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="receipt-body">
+
+    <div class="receipt-meta-row">
+      <div class="receipt-meta-date">
+        <i class="fas fa-calendar-alt"></i>
+        <span id="r-date"></span>
+      </div>
+      <div class="receipt-status">
+        <i class="fas fa-check-circle"></i> PAID
+      </div>
+    </div>
+
+    <div class="receipt-info">
+      <div class="r-info-row"><span>Transaction No.</span><span>:</span><span id="r-id"></span></div>
+      <div class="r-info-row"><span>Cashier</span><span>:</span><span>Sarah</span></div>
+    </div>
+
+    <div class="r-divider-dashed"></div>
+
+    <table class="r-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>ITEM NAME</th>
+          <th>QTY</th>
+          <th>PRICE</th>
+          <th>DISCOUNT</th>
+          <th>SUBTOTAL</th>
+        </tr>
+      </thead>
+      <tbody id="r-items"></tbody>
+    </table>
+
+    <div class="r-divider-dashed"></div>
+
+    <div class="r-totals">
+      <div class="r-total-row"><span>Subtotal</span><span id="r-subtotal"></span></div>
+      <div class="r-total-row r-diskon"><span>Discount</span><span id="r-diskon"></span></div>
+      <div class="r-divider-solid"></div>
+      <div class="r-total-row r-final"><span>TOTAL</span><strong id="r-total"></strong></div>
+      <div class="r-divider-dashed"></div>
+      <div class="r-total-row"><span>Bayar</span><span id="r-bayar"></span></div>
+      <div class="r-total-row r-kembalian"><span>Change</span><span id="r-kembalian"></span></div>
+    </div>
+
+    <div class="r-footer">
+      <span class="r-footer-icon">📚</span>
+      <div>
+        <p class="r-thanks">Thank you ♡</p>
+        <p class="r-thanks-sub">for shopping at Papirus</p>
+        </div>
+        </div>
+
+        <div class="r-watermark">• KEEP THIS RECEIPT AS PROOF OF PURCHASE •</div>
+  </div>
+
+  <div class="receipt-actions">
+    <button class="r-btn-close" onclick="tutupReceipt()"><i class="fas fa-times"></i> Close</button>
+  </div>
+
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
